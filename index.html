@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <script>
+    window.pixelId = "6a417b44579239a9368d078b";
+    var a = document.createElement("script");
+    a.setAttribute("async", "");
+    a.setAttribute("defer", "");
+    a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel.js");
+    document.head.appendChild(a);
+  </script>
+
+  <script
+    src="https://cdn.utmify.com.br/scripts/utms/latest.js"
+    data-utmify-prevent-xcod-sck
+    data-utmify-prevent-subids
+    async
+    defer
+  ></script>
+  <title>Análise de Clicose</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+    :root{--primary:#7c3aed;--primary-hover:#6d28d9;--primary-light:#f5f3ff;--secondary:#1E3A8A;--background:#f3f4f6;--card-bg:#ffffff;--text-main:#111827;--text-muted:#4b5563;--border-color:#e5e7eb;--shadow-sm:0 1px 3px rgba(0,0,0,0.06);--shadow-md:0 4px 14px rgba(124,58,237,0.12);--shadow-lg:0 8px 30px rgba(0,0,0,0.06);--radius:16px;--font:'Outfit',sans-serif;--bg-gradient:linear-gradient(145deg,#f5f3ff,#ffffff)}
+    body{font-family:var(--font);background:var(--bg-gradient);color:var(--text-main);display:flex;justify-content:center;align-items:center;min-height:100vh;min-height:100dvh;overflow-x:hidden}
+    .app-container{width:100%;max-width:450px;height:100vh;height:100dvh;background:var(--card-bg);display:flex;flex-direction:column;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+    @media(max-width:480px){body{background:var(--card-bg)}.app-container{max-width:100%;box-shadow:none}}
+    .app-header{padding:16px 20px 12px;background:var(--card-bg);border-bottom:1px solid #f3f4f6;position:relative;display:flex;justify-content:center;align-items:center;z-index:10;flex-shrink:0}
+    .logo img{height:36px;width:auto;display:block;max-width:200px}
+    .progress-bar-container{width:100%;height:4px;background:#e5e7eb;position:absolute;bottom:0;left:0;border-radius:0 0 2px 2px;overflow:hidden}
+    .progress-bar{height:100%;width:0%;background:var(--primary);transition:width 0.4s ease-out;border-radius:0 2px 2px 0}
+    .screens-wrapper{flex-grow:1;position:relative;height:calc(100% - 60px)}
+    .screen{position:absolute;top:0;left:0;width:100%;height:100%;padding:20px 16px;display:none;flex-direction:column;box-sizing:border-box;opacity:0;transition:opacity 0.3s ease;overflow-y:auto;scrollbar-width:none}
+    .screen::-webkit-scrollbar{display:none}
+    .screen.active{display:flex}
+    .question-container{width:100%;display:flex;flex-direction:column;margin:auto 0;gap:12px}
+    .question-title{font-size:22px;font-weight:800;line-height:1.3;text-align:center;color:var(--text-main)}
+    .question-title .highlight-pulse{color:var(--primary);display:inline-block;animation:keyword-pulse 2.5s infinite ease-in-out}
+    .question-title .pre-text{display:block}
+    .question-title .highlight-wrap{display:block;margin-top:2px}
+    .question-subtitle{font-size:14px;color:var(--text-muted);text-align:center;line-height:1.4;max-width:92%;align-self:center}
+    .options-list{display:flex;flex-direction:column;gap:8px;width:100%}
+    .option-card{width:100%;background:var(--card-bg);border:1.5px solid var(--border-color);border-radius:var(--radius);padding:16px 18px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-family:inherit;font-size:15px;font-weight:500;color:var(--text-main);text-align:left;transition:all 0.2s;box-shadow:var(--shadow-sm)}
+    .option-card:hover{border-color:var(--primary);box-shadow:var(--shadow-md)}
+    .option-card.selected{border-color:var(--primary);background:var(--primary-light);box-shadow:var(--shadow-md)}
+    .option-card.clicked{transform:scale(0.97)}
+    .option-arrow{color:#d1d5db;font-size:20px;margin-left:10px;flex-shrink:0}
+    .input-container{width:100%;margin:4px 0 6px}
+    input[type="text"],input[type="number"]{width:100%;padding:16px 18px;border:1.5px solid var(--border-color);border-radius:var(--radius);font-size:16px;font-family:inherit;outline:none;transition:all 0.2s;text-align:center;background:#fafafa}
+    input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(124,58,237,0.15);background:#fff}
+    .action-btn{width:100%;background:var(--primary);color:#fff;border:none;border-radius:var(--radius);padding:16px 20px;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(124,58,237,0.3);transition:all 0.2s;min-height:54px;display:flex;justify-content:center;align-items:center;gap:8px;margin-top:6px}
+    .action-btn:hover{background:var(--primary-hover);box-shadow:0 6px 24px rgba(124,58,237,0.4);transform:translateY(-1px)}
+    .action-btn:active{transform:scale(0.97)}
+    .security-note{font-size:12px;color:var(--text-muted);margin-top:10px;text-align:center;display:flex;align-items:center;justify-content:center;gap:4px}
+    .welcome-illustration{width:100%;display:flex;justify-content:center;margin-bottom:12px}
+    .welcome-illustration img{width:100%;max-width:260px;height:auto;border-radius:var(--radius);border:3px solid var(--primary-light);box-shadow:var(--shadow-md)}
+    .loading-container{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;text-align:center;padding:20px}
+    .loading-spinner-wrapper{margin-bottom:24px;position:relative;width:70px;height:70px}
+    .pulse-ring{border:3px solid var(--primary-light);border-radius:50%;height:70px;width:70px;position:absolute;left:0;top:0;animation:pulse-ring 2s infinite ease-out}
+    .spinner-icon{font-size:32px;height:70px;width:70px;display:flex;align-items:center;justify-content:center;animation:rotate 3s infinite linear}
+    .loading-progress-container{width:100%;height:5px;background:#e5e7eb;border-radius:3px;overflow:hidden;margin:16px 0}
+    .loading-progress-bar{height:100%;width:0%;background:var(--primary);border-radius:3px}
+    #loading-status-text{font-size:14px;color:var(--primary);font-weight:500;min-height:20px}
+    .diagnostic-container{display:flex;flex-direction:column;height:100%;gap:10px}
+    .diagnostic-header{text-align:center}
+    .diagnostic-title{font-size:19px;font-weight:800;color:var(--text-main);line-height:1.3}
+    .diagnostic-card{background:#faf7ff;border:1px solid #ebdfff;border-radius:var(--radius);padding:16px;font-size:14px;line-height:1.5;color:#374151;flex-grow:1;overflow-y:auto;box-shadow:inset 0 1px 3px rgba(0,0,0,0.02)}
+    .diagnostic-card p{margin-bottom:10px}
+    .diagnostic-card p:last-child{margin-bottom:0}
+    .diagnostic-highlight{font-weight:700;color:var(--primary)}
+    .diagnostic-alert{background:#fff1f2;border-left:4px solid #e11d48;padding:12px 14px;border-radius:0 var(--radius) var(--radius) 0;margin-top:8px}
+    .diagnostic-alert ul{margin-left:18px;margin-top:4px;margin-bottom:6px}
+    .diagnostic-transition{margin-top:10px;font-weight:600;color:var(--primary)}
+    .diagnostic-transition p{margin-top:4px}
+    .offer-container{display:flex;flex-direction:column;padding-bottom:20px;gap:12px}
+    .offer-title{font-size:19px;font-weight:800;text-align:center;line-height:1.3;color:var(--text-main)}
+    .offer-card{background:#fff;border:1px solid var(--border-color);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow-sm)}
+    .offer-card-title{font-size:15px;font-weight:700;color:var(--text-main);margin-bottom:12px;border-bottom:1px solid #f3f4f6;padding-bottom:8px}
+    .offer-checklist{list-style:none;display:flex;flex-direction:column;gap:10px}
+    .offer-checklist li{display:flex;gap:10px;font-size:13.5px;line-height:1.4;color:#374151}
+    .check-icon{color:var(--primary);font-weight:700;flex-shrink:0}
+    .checklist-text strong{color:var(--text-main)}
+    .section-title{font-size:17px;font-weight:700;color:var(--text-main);margin:12px 0 8px;text-align:center}
+    .bonus-card{background:#fff;border:1px solid var(--border-color);border-left:4px solid var(--primary);border-radius:var(--radius);padding:14px 16px;margin-bottom:10px;box-shadow:var(--shadow-sm)}
+    .bonus-content h4{font-size:14px;font-weight:700;color:var(--text-main);margin-bottom:4px}
+    .bonus-content p{font-size:13px;color:var(--text-muted);line-height:1.4}
+    .pricing-card{background:#fafdfb;border:2px dashed #bbf7d0;border-radius:var(--radius);padding:20px;margin:12px 0;text-align:center}
+    .pricing-old{font-size:14px;color:var(--text-muted)}
+    .pricing-old del{font-weight:500}
+    .pricing-new{font-size:34px;font-weight:800;color:var(--primary);margin-bottom:2px;letter-spacing:-1px}
+    .pricing-note{font-size:12px;color:#15803d;font-weight:500;margin-bottom:14px}
+    .buy-btn{display:flex;justify-content:center;align-items:center;width:100%;background:var(--primary);color:#fff;border:none;border-radius:var(--radius);padding:16px 18px;font-size:16px;font-weight:800;text-decoration:none;box-shadow:0 4px 14px rgba(124,58,237,0.35);transition:all 0.2s;min-height:52px;text-align:center;margin-top:10px;gap:8px}
+    .buy-btn:hover{background:var(--primary-hover);box-shadow:0 6px 24px rgba(124,58,237,0.45);transform:translateY(-1px)}
+    .buy-btn:active{transform:scale(0.97)}
+    .btn-pulse-green{animation:pulse-green 2s infinite ease-in-out}
+    @keyframes pulse-green{0%,100%{transform:scale(1);box-shadow:0 4px 14px rgba(124,58,237,0.35)}50%{transform:scale(1.02);box-shadow:0 6px 24px rgba(124,58,237,0.5),0 0 0 8px rgba(124,58,237,0)}}
+    .reinforced-guarantee{background:#f9fafb;border:1px solid var(--border-color);border-radius:var(--radius);padding:16px;text-align:center;margin-top:8px}
+    .guarantee-icon{font-size:32px;margin-bottom:6px}
+    .reinforced-guarantee h4{font-size:15px;font-weight:700;color:var(--text-main);margin-bottom:4px}
+    .reinforced-guarantee p{font-size:12.5px;color:var(--text-muted);line-height:1.5}
+    .offer-footer{text-align:center;margin-top:16px;padding-top:14px;border-top:1px solid #f3f4f6;font-size:11px;color:#9ca3af;line-height:1.5}
+    .stats-container{background:var(--card-bg);border:1px solid var(--border-color);border-radius:var(--radius);padding:14px;margin:10px 0;box-shadow:var(--shadow-sm)}
+    .stats-item{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-weight:500;font-size:13.5px}
+    .stats-item:last-child{margin-bottom:0}
+    .whatsapp-testimonials{display:flex;flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-bottom:14px;padding-bottom:8px;-webkit-overflow-scrolling:touch}
+    .whatsapp-testimonials::-webkit-scrollbar{display:none}
+    .wa-testimonial{background:var(--primary-light);border:1px solid #ebdfff;border-radius:var(--radius);padding:14px;text-align:left;box-shadow:var(--shadow-sm);min-width:80%;scroll-snap-align:start;flex-shrink:0}
+    .wa-large-photo{width:100%;height:auto;max-height:200px;object-fit:cover;border-radius:8px;margin-bottom:10px;border:1px solid var(--border-color)}
+    .wa-header{display:flex;align-items:center;margin-bottom:6px}
+    .wa-user-info{display:flex;flex-direction:column}
+    .wa-name{font-size:13px;font-weight:600;color:var(--text-main)}
+    .wa-city{font-size:10px;color:var(--text-muted)}
+    .wa-stars{color:#fbbf24;font-size:12px;margin-bottom:4px}
+    .wa-body{font-size:13px;color:#374151;line-height:1.4}
+    @keyframes keyword-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
+    @keyframes rotate{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+    @keyframes pulse-ring{0%{transform:scale(0.7);opacity:1}100%{transform:scale(1.2);opacity:0}}
+    .logo-large{display:flex;justify-content:center;margin-bottom:10px;padding:4px 0}
+    .logo-large img{height:80px;width:auto;max-width:280px;object-fit:contain}
+    .rating-stars{color:#fbbf24;font-size:18px;text-align:center;margin-bottom:4px;letter-spacing:2px}
+    .guarantee-badge{display:flex;flex-direction:column;align-items:center;margin:16px 0 6px}
+    .guarantee-badge .circle{width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#6d28d9);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 4px 24px rgba(124,58,237,0.25),0 0 0 6px #f5f3ff,0 0 0 8px #7c3aed33;padding:12px;text-align:center}
+    .guarantee-badge .circle .icon{font-size:28px;margin-bottom:2px}
+    .guarantee-badge .circle .label{font-size:10px;font-weight:700;color:#fff;letter-spacing:1px;text-transform:uppercase;line-height:1.2}
+    .guarantee-badge .circle .number{font-size:26px;font-weight:800;color:#fff;line-height:1}
+    .guarantee-badge .text{margin-top:10px;font-size:12.5px;color:#666;text-align:center;line-height:1.5;max-width:260px}
+    .user-name{color:var(--primary);font-weight:700}
+    .question-title .pre-text{display:block;margin-bottom:2px}
+    .question-title .highlight-wrap{display:block}
+    @media(max-width:380px){.question-title{font-size:19px}.option-card{padding:14px 14px;font-size:14px}.action-btn,.buy-btn{font-size:15px;padding:14px}.logo-large img{height:64px}.pricing-new{font-size:30px}}
+    .faq-container{display:flex;flex-direction:column;gap:10px;margin-bottom:20px;}
+    .faq-item{background:var(--card-bg);border:1px solid var(--border-color);border-radius:var(--radius);overflow:hidden;}
+    .faq-item summary{padding:16px;font-weight:700;color:var(--text-main);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;font-size:14px;}
+    .faq-item summary::-webkit-details-marker{display:none;}
+    .faq-item summary::after{content:'+';font-size:20px;color:var(--primary);transition:transform 0.2s;}
+    .faq-item[open] summary::after{transform:rotate(45deg);}
+    .faq-item p{padding:0 16px 16px;font-size:13px;color:var(--text-muted);line-height:1.5;margin:0;}
+    .main-product-mockup{width:100%;max-width:300px;display:block;margin:12px auto;border-radius:var(--radius);box-shadow:var(--shadow-md);}
+  </style>
+</head>
+<body>
+<div class="app-container">
+  <header class="app-header" id="app-header" style="display:none;">
+    <div class="logo"><img src="https://i.postimg.cc/65rXQbfb/Design-sem-nome.png" alt="Logo"></div>
+    <div class="progress-bar-container"><div class="progress-bar" id="quiz-progress-bar"></div></div>
+  </header>
+  <div class="screens-wrapper">
+    <!-- TELA 0: INTRO -->
+    <div id="screen-intro" class="screen active" style="opacity:1;">
+      <div class="question-container" style="text-align:center;">
+        <div class="logo-large"><img src="https://i.postimg.cc/65rXQbfb/Design-sem-nome.png" alt="Logo"></div>
+        <h2 class="question-title">
+          <span class="pre-text">Você já tentou parar de comer doce...</span>
+          <span class="highlight-wrap highlight-pulse">e não conseguiu?</span>
+        </h2>
+        <div class="welcome-illustration">
+          <img src="https://i.postimg.cc/Qt9rQz8b/Dra-Mariana-CIGHEP003-1-1-jpg.webp" alt="Especialista">
+        </div>
+        <p class="question-subtitle" style="margin:4px 0 12px;font-size:14px;">
+          Responda 11 perguntas rápidas e descubra exatamente o que está alimentando sua clicose.
+        </p>
+        <button class="action-btn" onclick="startQuiz()">👉 QUERO DESCOBRIR AGORA</button>
+        <p class="security-note">🔒 Análise segura e anônima.</p>
+      </div>
+    </div>
+    <!-- TELA 1: NOME -->
+    <div id="screen-q1" class="screen"><div class="question-container">
+      <h2 class="question-title"><span class="pre-text">Primeiro, qual o</span><span class="highlight-wrap highlight-pulse">seu nome?</span></h2>
+      <p class="question-subtitle">Vai aparecer no seu diagnóstico.</p>
+      <div class="input-container"><input type="text" id="input-q1" placeholder="Digite seu nome..." onkeydown="if(event.key==='Enter')submitInput(1)"></div>
+      <button class="action-btn" onclick="submitInput(1)">Continuar →</button>
+    </div></div>
+    <!-- TELA 2: IDADE -->
+    <div id="screen-q2" class="screen"><div class="question-container">
+      <h2 class="question-title"><span class="pre-text">Quantos anos</span><span class="highlight-wrap highlight-pulse">você tem?</span></h2>
+      <div class="input-container"><input type="number" id="input-q2" placeholder="Ex: 34" onkeydown="if(event.key==='Enter')submitInput(2)"></div>
+      <button class="action-btn" onclick="submitInput(2)">Continuar →</button>
+    </div></div>
+    <!-- TELA 3: PESO -->
+    <div id="screen-q3" class="screen"><div class="question-container">
+      <h2 class="question-title"><span class="pre-text">Qual é o seu</span><span class="highlight-wrap highlight-pulse">peso atual?</span></h2>
+      <div class="input-container"><input type="number" id="input-q3" placeholder="Ex: 72" onkeydown="if(event.key==='Enter')submitInput(3)"></div>
+      <button class="action-btn" onclick="submitInput(3)">Continuar →</button>
+    </div></div>
+    <!-- TELA 4: TEMPO -->
+    <div id="screen-q4" class="screen"><div class="question-container">
+      <h2 class="question-title"><span class="pre-text">Há quanto tempo você sente essa vontade</span><span class="highlight-wrap highlight-pulse">incontrolável de doce?</span></h2>
+      <div class="options-list">
+        <button class="option-card" onclick="selectOption(4,'Menos de 1 ano',this)"><span>🌱 Menos de 1 ano</span><span class="option-arrow">›</span></button>
+        <button class="option-card" onclick="selectOption(4,'De 1 a 3 anos',this)"><span>📅 De 1 a 3 anos</span><span class="option-arrow">›</span></button>
+        <button class="option-card" onclick="selectOption(4,'De 3 a 5 anos',this)"><span>⏳ De 3 a 5 anos</span><span class="option-arrow">›</span></button>
+        <button class="option-card" onclick="selectOption(4,'Mais de 5 anos',this)"><span>😔 Mais de 5 anos</span><span class="option-arrow">›</span></button>
+      </div>
+    </div></div>
+    <!-- TELA 5: FREQUÊNCIA -->
+    <div id="screen-q5" class="screen"><div class="question-container">
+      <h2 class="question-title"><span class="pre-text">Quantas vezes por semana você come doce</span><span class="highlight-wrap highlight-pulse">"sem conseguir evitar"?</span></h2>
+      <div class="options-list">
+        <button class="option-card" onclick="selectOption(5,'1 a 2 vezes',this)"><span>😊 1 a 2 vezes</span><span class="option-arrow">›</span></button>
+        <button class="option-card" onclick="selectOption(5,'3 a 4 vezes',this)"><span>😬 3 a 4 vezes</span><span class="option-arrow">›</span></button>
+        <button class="option-card" onclick="selectOption(5,'5 a 6 vezes',this)"><span>😰 5 a 6 vezes</span><span class="option-arrow">›</span></button>
+        <button class="option-card" onclick="selectOption(5,'Todos os dias',this)"><span>🍫 Todos os dias</span><span class="option-arrow">›</span></button>
+      </div>
+    </div></div>
+    <!-- TELA 6: SENTIMENTO -->
+    <div id="screen-q6" class="screen"><div class="question-container">
+      <h2 class="question-title"><span class="pre-text">Depois que você come doce,</span><span class="highlight-wrap highlight-pulse">o que você sente?</span></h2>
+      <div class="options-list">
+        <button class="option-card" onclick="selectOption(6,'Culpa e arrependimento',this)"><span>😞 Culpa e arrependimento</span><span class="option-arrow">›</span></button>
+        <button class="option-card" onclick="selectOption(6,'Cansaço e peso no corpo',this)"><span>😴 Cansaço e peso no corpo</span><span class="option-arrow">›</span></button>
+        <button class="option-card" onclick="selectOption(6,'Vontade de comer mais doce',this)"><span>🍬 Vontade de comer mais doce</span><span class="option-arrow">›</span></button>
+        <button class="option-card" onclick="selectOption(6,'Nada diferente',this)"><span>🤷 Nada diferente</span><span class="option-arrow">›</span></button>
+      </div>
+    </div></div>
+    <!-- TELA 7: TENTATIVAS -->
+    <div id="screen-q7" class="screen"><div class="question-container">
+      <h2 class="question-title"><span class="pre-text">Você já tentou parar de comer doce</span><span class="highlight-wrap highlight-pulse">alguma vez?</span></h2>
+      <div class="options-list">
+        <button class="option-card" onclick="selectOption(7,'Sim, várias vezes',this)"><span>🔄 Sim, várias vezes</span><span class="option-arrow">›</span></button>
+        <button class="option-card" onclick="selectOption(7,'Sim, mas nunca consegui',this)"><span>😓 Sim, mas nunca consegui</span><span class="option-arrow">›</span></button>
+        <button class="option-card" onclick="selectOption(7,'Já tentei, mas desisti',this)"><span>🏳️ Já tentei, mas desisti</span><span class="option-arrow">›</span></button>
+        <button class="option-card" onclick="selectOption(7,'Nunca tentei',this)"><span>🤔 Nunca tentei</span><span class="option-arrow">›</span></button>
+      </div>
+    </div></div>
+    <!-- TELA 8: O QUE FEZ -->
+    <div id="screen-q8" class="screen"><div class="question-container">
+      <h2 class="question-title"><span class="pre-text">O que você já fez para</span><span class="highlight-wrap highlight-pulse">controlar essa vontade?</span></h2>
+      <div class="options-list">
+        <button class="option-card" onclick="selectOption(8,'Dieta radical',this)"><span>🥗 Dieta radical</span><span class="option-arrow">›</span></button>
+        <button class="option-card" onclick="selectOption(8,'Cortei o doce totalmente',this)"><span>✂️ Cortei o doce totalmente</span><span class="option-arrow">›</span></button>
+        <button class="option-card" onclick="selectOption(8,'Tentei força de vontade',this)"><span>💪 Tentei força de vontade</span><span class="option-arrow">›</span></button>
+        <button class="option-card" onclick="selectOption(8,'Nunca fiz nada',this)"><span>🙈 Nunca fiz nada</span><span class="option-arrow">›</span></button>
+      </div>
+    </div></div>
+    <!-- TELA 9: AUTOESTIMA -->
+    <div id="screen-q9" class="screen"><div class="question-container">
+      <h2 class="question-title"><span class="pre-text">Você sente que essa vontade atrapalha</span><span class="highlight-wrap highlight-pulse">sua autoestima?</span></h2>
+      <div class="options-list">
+        <button class="option-card" onclick="selectOption(9,'Sim, muito',this)"><span>💔 Sim, muito</span><span class="option-arrow">›</span></button>
+        <button class="option-card" onclick="selectOption(9,'Sim, um pouco',this)"><span>😕 Sim, um pouco</span><span class="option-arrow">›</span></button>
+        <button class="option-card" onclick="selectOption(9,'Mais ou menos',this)"><span>😐 Mais ou menos</span><span class="option-arrow">›</span></button>
+        <button class="option-card" onclick="selectOption(9,'Não',this)"><span>😌 Não</span><span class="option-arrow">›</span></button>
+      </div>
+    </div></div>
+    <!-- TELA 10: DISPOSIÇÃO -->
+    <div id="screen-q10" class="screen"><div class="question-container">
+      <h2 class="question-title"><span class="pre-text">Se existisse um método simples de 21 dias que funcionasse, você</span><span class="highlight-wrap highlight-pulse">estaria disposto(a) a testar?</span></h2>
+      <div class="options-list">
+        <button class="option-card" onclick="selectOption(10,'Sim, com certeza',this)"><span>🙋 Sim, com certeza</span><span class="option-arrow">›</span></button>
+        <button class="option-card" onclick="selectOption(10,'Provavelmente',this)"><span>👍 Provavelmente</span><span class="option-arrow">›</span></button>
+        <button class="option-card" onclick="selectOption(10,'Talvez',this)"><span>🤷 Talvez</span><span class="option-arrow">›</span></button>
+        <button class="option-card" onclick="selectOption(10,'Não',this)"><span>❌ Não</span><span class="option-arrow">›</span></button>
+      </div>
+    </div></div>
+    <!-- TELA 11: NOTA -->
+    <div id="screen-q11" class="screen"><div class="question-container">
+      <h2 class="question-title"><span class="pre-text">De 0 a 10, o quanto essa vontade de doce</span><span class="highlight-wrap highlight-pulse">atrapalha sua vida?</span></h2>
+      <p class="question-subtitle">(0 = nada • 10 = completamente)</p>
+      <div class="options-list">
+        <button class="option-card" onclick="selectOption(11,'0 a 3',this)"><span>😊 0 a 3 — Quase não atrapalha</span><span class="option-arrow">›</span></button>
+        <button class="option-card" onclick="selectOption(11,'4 a 6',this)"><span>😬 4 a 6 — Atrapalha às vezes</span><span class="option-arrow">›</span></button>
+        <button class="option-card" onclick="selectOption(11,'7 a 8',this)"><span>😰 7 a 8 — Atrapalha bastante</span><span class="option-arrow">›</span></button>
+        <button class="option-card" onclick="selectOption(11,'9 a 10',this)"><span>😩 9 a 10 — Atrapalha completamente</span><span class="option-arrow">›</span></button>
+      </div>
+    </div></div>
+    <!-- TELA 12: LOADING -->
+    <div id="screen-loading" class="screen">
+      <div class="loading-container">
+        <div class="logo-large"><img src="https://i.postimg.cc/65rXQbfb/Design-sem-nome.png" alt="Logo"></div>
+        <h2 class="question-title" style="font-size:20px;">Analisando suas respostas...</h2>
+        <p class="question-subtitle">Preparando seu diagnóstico personalizado...</p>
+        <div class="loading-spinner-wrapper"><div class="pulse-ring"></div><div class="spinner-icon">🌀</div></div>
+        <div class="loading-progress-container"><div class="loading-progress-bar" id="loading-progress"></div></div>
+        <div id="loading-status-text">Calculando pilares químicos...</div>
+        <div id="loading-success-btn" style="display:none;width:100%;margin-top:16px;">
+          <div style="color:var(--primary);font-weight:700;margin-bottom:10px;font-size:17px;">✅ Diagnóstico concluído!</div>
+          <button class="action-btn" onclick="goToScreen(13)">👉 VER MEU RESULTADO</button>
+        </div>
+      </div>
+    </div>
+    <!-- TELA 13: DIAGNÓSTICO -->
+    <div id="screen-diagnostic" class="screen">
+      <div class="diagnostic-container">
+        <div class="logo-large" style="margin-bottom:4px;"><img src="https://i.postimg.cc/65rXQbfb/Design-sem-nome.png" alt="Logo" style="height:50px;"></div>
+        <div class="diagnostic-header">
+          <h2 class="diagnostic-title"><span class="highlight-pulse user-name">Você</span>, agora sei exatamente o que está acontecendo.</h2>
+          <p style="margin-top:8px;color:var(--text-muted);font-size:14px;">Com base nas suas respostas, você está preso(a) em um ciclo químico de clicose que se alimenta de 3 pilares:</p>
+        </div>
+        <div class="diagnostic-card" id="dynamic-result-content"></div>
+        <div class="diagnostic-alert">
+          <div style="font-weight:800;color:#e11d48;margin-bottom:4px;">⚠️ Se você não fizer nada, daqui a 1 ano você vai estar:</div>
+          <ul><li>Mais cansado(a)</li><li>Com mais vontade de doce</li><li>Mais frustrado(a)</li><li>E mais longe de se sentir bem</li></ul>
+        </div>
+        <div class="diagnostic-transition">
+          <p>💡 A boa notícia? Você não precisa de força de vontade.</p>
+          <p>💡 O que funciona é desarmar o gatilho químico.</p>
+          <p>💡 E isso se aprende em 21 dias.</p>
+        </div>
+        <button class="action-btn" onclick="goToScreen(14)">👉 QUERO VER A SOLUÇÃO</button>
+      </div>
+    </div>
+    <!-- TELA 14: PROVA SOCIAL -->
+    <div id="screen-social-proof" class="screen">
+      <div class="offer-container" style="justify-content:center;height:100%;">
+        <div class="logo-large" style="margin-bottom:2px;"><img src="https://i.postimg.cc/65rXQbfb/Design-sem-nome.png" alt="Logo" style="height:44px;"></div>
+        <h2 class="offer-title" style="font-size:18px;">Veja o que outras pessoas como você estão dizendo...</h2>
+        <div class="whatsapp-testimonials">
+          <div class="wa-testimonial">
+            <img src="https://i.postimg.cc/k4FvpJgB/sun-7350734-1280.jpg" alt="Carla" class="wa-large-photo">
+            <div class="wa-header"><div class="wa-user-info"><span class="wa-name">Carla, 34 anos</span><span class="wa-city">Antes: todo dia • Depois: 1x por semana</span></div></div>
+            <div class="wa-stars">⭐⭐⭐⭐⭐</div>
+            <div class="wa-body"><p>"Eu não conseguia ficar um dia sem doce. Depois do método, minha vontade caiu 80%."</p></div>
+          </div>
+          <div class="wa-testimonial">
+            <img src="https://i.postimg.cc/rFbxg0Nh/01.webp" alt="Rafaela" class="wa-large-photo">
+            <div class="wa-header"><div class="wa-user-info"><span class="wa-name">Rafaela, 42 anos</span><span class="wa-city">Antes: 5x por semana • Depois: 1x por mês</span></div></div>
+            <div class="wa-stars">⭐⭐⭐⭐⭐</div>
+            <div class="wa-body"><p>"Tentei de tudo, até pensei que era falta de força de vontade. O manual me mostrou que não era culpa minha."</p></div>
+          </div>
+          <div class="wa-testimonial">
+            <img src="https://i.postimg.cc/PJJvQTpf/02.avif" alt="Juliana" class="wa-large-photo">
+            <div class="wa-header"><div class="wa-user-info"><span class="wa-name">Juliana, 28 anos</span><span class="wa-city">Antes: ansiedade e culpa • Depois: liberdade</span></div></div>
+            <div class="wa-stars">⭐⭐⭐⭐⭐</div>
+            <div class="wa-body"><p>"21 dias e minha relação com a comida mudou completamente."</p></div>
+          </div>
+          <div class="wa-testimonial">
+            <img src="https://i.postimg.cc/8CGFnhJy/focused-160563796-stock-photo-attractive-mature-woman-smiling.jpg" alt="Mariana" class="wa-large-photo">
+            <div class="wa-header"><div class="wa-user-info"><span class="wa-name">Mariana, 51 anos</span><span class="wa-city">Antes: viciada em açúcar • Depois: não sinto falta</span></div></div>
+            <div class="wa-stars">⭐⭐⭐⭐⭐</div>
+            <div class="wa-body"><p>"Eu era viciada em açúcar. Hoje, 3 meses depois, não sinto mais falta."</p></div>
+          </div>
+          <div class="wa-testimonial">
+            <img src="https://i.postimg.cc/Hkwn5VZ8/03.webp" alt="Patrícia" class="wa-large-photo">
+            <div class="wa-header"><div class="wa-user-info"><span class="wa-name">Patrícia, 36 anos</span><span class="wa-city">Antes: autoestima baixa • Depois: recuperei minha vida</span></div></div>
+            <div class="wa-stars">⭐⭐⭐⭐⭐</div>
+            <div class="wa-body"><p>"Minha autoestima voltou. Me sinto no controle de novo!"</p></div>
+          </div>
+        </div>
+        <div class="stats-container">
+          <div class="stats-item">🔥 Mais de 8.000 pessoas já usaram o método</div>
+          <div class="stats-item">🔥 94% relatam redução da vontade de doce</div>
+          <div class="stats-item">🔥 Nota média: 4.9/5</div>
+          <div class="stats-item">🔥 30 dias de garantia incondicional</div>
+        </div>
+        <button class="action-btn" onclick="goToScreen(15)">👉 QUERO MUDAR AGORA</button>
+      </div>
+    </div>
+    <!-- TELA 15: OFERTA -->
+    <div id="screen-offer" class="screen" style="overflow-y:auto;">
+      <div class="offer-container">
+        <div class="logo-large" style="margin-bottom:2px;"><img src="https://i.postimg.cc/65rXQbfb/Design-sem-nome.png" alt="Logo" style="height:44px;"></div>
+        <div class="rating-stars">★★★★★</div>
+        <h2 class="offer-title" style="font-size:17px;">Seu resultado está pronto</h2>
+        <h2 class="offer-title" style="font-size:18px;margin-top:-4px;color:var(--secondary);">Manual Natural para Equilibrar a Glicose</h2>
+        <img src="file:///C:/Users/gl987/.gemini/antigravity/brain/e2fbac8b-7694-4124-af72-09a022a1eea9/mockup_manual_1782512344109.png" alt="Mockup Manual Natural" class="main-product-mockup">
+        <div class="offer-card">
+          <ul class="offer-checklist">
+            <li><span class="check-icon">✔</span><div class="checklist-text"><strong>Estratégias naturais</strong> para controlar a vontade de doce</div></li>
+            <li><span class="check-icon">✔</span><div class="checklist-text"><strong>Alimentação</strong> com a ordem certa dos alimentos</div></li>
+            <li><span class="check-icon">✔</span><div class="checklist-text"><strong>Receitas</strong> práticas e saborosas</div></li>
+            <li><span class="check-icon">✔</span><div class="checklist-text"><strong>Plano simples</strong> de 21 dias</div></li>
+          </ul>
+        </div>
+        
+        <div class="section-title">🎁 BÔNUS EXCLUSIVO (GRÁTIS)</div>
+        <div class="bonus-card">
+          <img src="https://i.postimg.cc/SR0LvWdH/Chat-GPT-Image-26-de-jun-de-2026-18-58-55.png" alt="Bônus Cardápio" style="width:100%; border-radius:8px; margin-bottom:12px; box-shadow:var(--shadow-sm);">
+          <div class="bonus-content">
+            <h4 style="font-size:15px; margin-bottom:10px;">Cardápio de 30 Dias para Equilibrar a Glicose</h4>
+            <ul class="offer-checklist" style="margin-bottom:12px; gap:8px;">
+              <li><span class="check-icon">✔</span><div class="checklist-text">30 dias de refeições prontas</div></li>
+              <li><span class="check-icon">✔</span><div class="checklist-text">Café da manhã, almoço, jantar e lanches</div></li>
+              <li><span class="check-icon">✔</span><div class="checklist-text">Receitas simples e práticas</div></li>
+              <li><span class="check-icon">✔</span><div class="checklist-text">Economize tempo sem pensar no que comer</div></li>
+            </ul>
+            <p>Valor: <del>R$ 49,90</del></p>
+            <p style="color:var(--primary); font-weight:700; margin-top:4px;">Hoje: Grátis ao adquirir o Manual Natural para Equilibrar a Glicose.</p>
+          </div>
+        </div>
+
+        <div class="pricing-card">
+          <p class="pricing-old">De <del>R$ 97,00</del> por apenas</p>
+          <p class="pricing-new">R$ 39,90</p>
+          <p class="pricing-note">⏰ Oferta especial por tempo limitado</p>
+          <a href="https://ggcheckout.app/checkout/v3/AZlzHv9N0VUPKd4koJrD" class="buy-btn btn-pulse-green" target="_blank" rel="noopener noreferrer">👉 QUERO RECEBER AGORA</a>
+          <div style="display:flex; justify-content:center; align-items:center; gap:8px; margin-top:12px; color:var(--text-muted); font-size:12px; font-weight:500;">
+            <span>🔒 Compra Segura</span>
+            <span style="color:#d1d5db;">|</span>
+            <span>💳 Pix e Cartão</span>
+          </div>
+        </div>
+        <!-- Garantia Reforçada - apenas um card -->
+        <div class="reinforced-guarantee">
+          <div class="guarantee-icon">🔒</div>
+          <h4>Garantia de 30 Dias</h4>
+          <p>Se em 30 dias você não sentir diferença, devolvemos 100% do seu dinheiro. Sem perguntas, sem burocracia.</p>
+        </div>
+
+        <div class="section-title" style="margin-top:20px;">Dúvidas Frequentes</div>
+        <div class="faq-container">
+          <details class="faq-item">
+            <summary>Como vou receber o acesso?</summary>
+            <p>Você receberá o acesso imediatamente por e-mail logo após a confirmação do pagamento. O material é 100% digital e pode ser acessado pelo celular, tablet ou computador.</p>
+          </details>
+          <details class="faq-item">
+            <summary>E se eu não tiver tempo para cozinhar?</summary>
+            <p>O manual e o cardápio foram pensados exatamente para quem tem a rotina corrida. As receitas são super rápidas, práticas e usam ingredientes simples de achar no mercado.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Em quanto tempo vejo resultado?</summary>
+            <p>Muitas pessoas relatam uma diminuição drástica na vontade de doce já nos primeiros 7 a 10 dias seguindo a ordem correta dos alimentos e as estratégias do manual.</p>
+          </details>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  const userAnswers={};let userName='',currentScreenIndex=0;
+  const screenIds=['screen-intro','screen-q1','screen-q2','screen-q3','screen-q4','screen-q5','screen-q6','screen-q7','screen-q8','screen-q9','screen-q10','screen-q11','screen-loading','screen-diagnostic','screen-social-proof','screen-offer'];
+  const progressMap={1:9,2:18,3:27,4:36,5:45,6:54,7:63,8:72,9:81,10:90,11:100};
+  function startQuiz(){goToScreen(1)}
+  function submitInput(q){const el=document.getElementById('input-q'+q);const v=el.value.trim();if(!v){alert('Preencha o campo para continuar.');el.focus();return}userAnswers['q'+q]=v;if(q===1){userName=v;document.querySelectorAll('.user-name').forEach(e=>e.textContent=userName)}goToScreen(q+1)}
+  function selectOption(q,v,card){userAnswers['q'+q]=v;const s=document.getElementById('screen-q'+q);s.querySelectorAll('.option-card').forEach(c=>c.classList.remove('selected'));card.classList.add('selected');card.classList.add('clicked');setTimeout(()=>{card.classList.remove('clicked');goToScreen(q+1)},180)}
+  function goToScreen(i){if(i<0||i>=screenIds.length)return;const cur=document.getElementById(screenIds[currentScreenIndex]);const tgt=document.getElementById(screenIds[i]);if(cur){cur.style.opacity='0';setTimeout(()=>{cur.classList.remove('active');if(tgt){tgt.classList.add('active');tgt.offsetHeight;tgt.style.opacity='1'}},280)}else{if(tgt){tgt.classList.add('active');tgt.style.opacity='1'}}currentScreenIndex=i;const h=document.getElementById('app-header');const pb=document.getElementById('quiz-progress-bar');if(i===0||i>11){h.style.display='none'}else{h.style.display='flex'}if(progressMap[i]!==undefined){pb.style.width=progressMap[i]+'%'}if(screenIds[i]==='screen-loading')runLoadingSequence();if(screenIds[i]==='screen-diagnostic')generateDiagnostic()}
+  function runLoadingSequence(){const pb=document.getElementById('loading-progress');const st=document.getElementById('loading-status-text');const sb=document.getElementById('loading-success-btn');sb.style.display='none';pb.style.transition='none';pb.style.width='0%';pb.offsetHeight;pb.style.transition='width 8000ms linear';pb.style.width='100%';const steps=[{time:0,text:'Calculando pilares químicos...'},{time:1500,text:'Verificando nível de dependência...'},{time:3000,text:'Cruzando seus dados de comportamento...'},{time:4500,text:'Montando seu diagnóstico...'},{time:6000,text:'Buscando vagas disponíveis com desconto...'},{time:7000,text:'✅ Vaga promocional encontrada!'}];steps.forEach(s=>{setTimeout(()=>{st.style.opacity='0';setTimeout(()=>{st.textContent=s.text;st.style.opacity='1'},150)},s.time)});setTimeout(()=>{st.style.display='none';const ls=document.getElementById('screen-loading');if(ls){const t=ls.querySelector('.question-title'),sub=ls.querySelector('.question-subtitle'),sp=ls.querySelector('.loading-spinner-wrapper'),pc=ls.querySelector('.loading-progress-container');if(t)t.style.display='none';if(sub)sub.style.display='none';if(sp)sp.style.display='none';if(pc)pc.style.display='none'}sb.style.display='block'},8000)}
+  function generateDiagnostic(){const d=document.getElementById('dynamic-result-content');let h='';const q9=userAnswers.q9;h+='<p><strong class="diagnostic-highlight">PILAR 1 - O GATILHO EMOCIONAL:</strong><br>';if(q9&&q9.includes('Sim')){h+=userName+', você sente que sua autoestima está sendo afetada por isso. Cada vez que você come doce e sente culpa, seu cérebro associa o doce a uma "fuga" — e o ciclo se repete.</p>'}else{h+=userName+', mesmo que não afete tanto sua autoestima agora, a frustração de não conseguir parar cria um ciclo de fuga no seu cérebro toda vez que você come um doce.</p>'}const q6=userAnswers.q6;h+='<p><strong class="diagnostic-highlight">PILAR 2 - O VÍCIO QUÍMICO:</strong><br>';if(q6==='Culpa e arrependimento'||q6==='Cansaço e peso no corpo'){h+='Quando você come doce, seu cérebro libera dopamina — a mesma substância de prazer. Mas o que vem depois? Cansaço, culpa e vontade de MAIS doce. Isso não é falta de força de vontade. É química.</p>'}else{h+='Quando você come doce, seu cérebro libera dopamina. E logo depois ele exige mais dopamina. Essa vontade incontrolável não é falta de força de vontade. É química pura.</p>'}const q4=userAnswers.q4||'muito tempo';h+='<p><strong class="diagnostic-highlight">PILAR 3 - O TEMPO:</strong><br>';h+='Você está nesse ciclo há '+q4+'. Quanto mais tempo passa, mais forte o ciclo fica. E mais difícil é sair.</p>';d.innerHTML=h}
+  setInterval(()=>{const c=document.querySelector('.whatsapp-testimonials');if(c&&getComputedStyle(c).display!=='none'){if(c.scrollLeft+c.clientWidth>=c.scrollWidth-10){c.scrollTo({left:0,behavior:'smooth'})}else{c.scrollBy({left:c.clientWidth*0.85,behavior:'smooth'})}}},3500)
+</script>
+</body>
+</html>
